@@ -1,0 +1,20 @@
+{
+  "name": "industrial",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "STS: Industrial Revolution presentation",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.9",
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.9"
+  }
+}
