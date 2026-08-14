@@ -712,56 +712,133 @@
   let currentSlide = 1;
   const totalSlides = 11;
 
-  function changeSlide(direction) {
-    document.getElementById(`slide-${currentSlide}`).classList.remove('active');
-    currentSlide += direction;
-    document.getElementById(`slide-${currentSlide}`).classList.add('active');
+  // Errors thrown from inline onclick handlers are otherwise lost in the console
+  // noise of the page; surface them with their stack and context.
+  window.addEventListener('error', (event) => {
+    console.error('Unhandled error', event.error || event.message, {
+      source: event.filename,
+      line: event.lineno,
+      column: event.colno
+    });
+  });
 
-    document.getElementById('slideCounter').innerText = `PAGE ${currentSlide} / ${totalSlides}`;
-    document.getElementById('prevBtn').disabled = (currentSlide === 1);
-    document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+  window.addEventListener('unhandledrejection', (event) => {
+    console.error('Unhandled promise rejection', event.reason);
+  });
+
+  function requireElement(id) {
+    const element = document.getElementById(id);
+    if (!element) {
+      throw new Error(`Required element #${id} is missing from the document`);
+    }
+    return element;
+  }
+
+  function requireChild(element, selector) {
+    if (!(element instanceof Element)) {
+      throw new TypeError(`Expected an element to query "${selector}" on`);
+    }
+    const child = element.querySelector(selector);
+    if (!child) {
+      throw new Error(`Element is missing its required "${selector}" child`);
+    }
+    return child;
+  }
+
+  function changeSlide(direction) {
+    const target = currentSlide + direction;
+    if (!Number.isInteger(target) || target < 1 || target > totalSlides) {
+      throw new RangeError(`Slide ${target} is out of range (1-${totalSlides})`);
+    }
+
+    requireElement(`slide-${currentSlide}`).classList.remove('active');
+    currentSlide = target;
+    requireElement(`slide-${currentSlide}`).classList.add('active');
+
+    requireElement('slideCounter').innerText = `PAGE ${currentSlide} / ${totalSlides}`;
+    requireElement('prevBtn').disabled = (currentSlide === 1);
+    requireElement('nextBtn').disabled = (currentSlide === totalSlides);
   }
 
   // Web Audio Synthesizer for Among Us Sound Effects
-  function playSound(type) {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
+  let audioContext = null;
 
-      if (type === 'wrong') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(150, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.2);
-        gain.gain.setValueAtTime(0.3, ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.2);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.2);
-      } else if (type === 'eject') {
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(400, ctx.currentTime);
-        osc.frequency.setValueAtTime(800, ctx.currentTime + 0.1);
-        osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.6);
-        gain.gain.setValueAtTime(0.4, ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.6);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.6);
-      }
-    } catch(e) { console.log('Audio playback restricted'); }
+  function getAudioContext() {
+    const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextCtor) {
+      return null;
+    }
+    if (!audioContext) {
+      audioContext = new AudioContextCtor();
+    }
+    return audioContext;
+  }
+
+  function playSound(type) {
+    const ctx = getAudioContext();
+    if (!ctx) {
+      console.warn('Web Audio API is unavailable in this browser; skipping sound effects');
+      return;
+    }
+
+    // Browsers start the context suspended until a user gesture is seen.
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch((error) => {
+        console.warn('Audio playback is restricted by the browser', error);
+      });
+    }
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(150, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+    } else if (type === 'eject') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(400, ctx.currentTime);
+      osc.frequency.setValueAtTime(800, ctx.currentTime + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.6);
+      gain.gain.setValueAtTime(0.4, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.6);
+    } else {
+      throw new Error(`Unknown sound effect: ${type}`);
+    }
+  }
+
+  // Sound is decorative: a failure must be reported but must not stop the
+  // visual feedback that follows it.
+  function playSoundOptional(type) {
+    try {
+      playSound(type);
+    } catch (error) {
+      console.error(`Failed to play the "${type}" sound effect`, error);
+    }
+  }
+
+  function setCardTag(cardElement, text, background, color) {
+    const tag = requireChild(cardElement, '.card-tag');
+    tag.innerText = text;
+    tag.style.background = background;
+    tag.style.color = color;
   }
 
   function triggerWrongCard(cardElement, labelText) {
-    playSound('wrong');
-    
-    // Dynamically update the tag text only when clicked!
-    const tag = cardElement.querySelector('.card-tag');
-    tag.innerText = labelText;
-    tag.style.background = 'rgba(0, 230, 118, 0.2)';
-    tag.style.color = 'var(--border-green)';
+    playSoundOptional('wrong');
 
-    const container = document.getElementById('presentationContainer');
+    // Dynamically update the tag text only when clicked!
+    setCardTag(cardElement, labelText, 'rgba(0, 230, 118, 0.2)', 'var(--border-green)');
+
+    const container = requireElement('presentationContainer');
     container.classList.add('shake');
     cardElement.style.borderColor = '#ff2a5f';
     setTimeout(() => {
@@ -771,22 +848,17 @@
   }
 
   function triggerEjectSequence(cardElement) {
-    playSound('eject');
-    
+    playSoundOptional('eject');
+
     // Reveal Impostor text on the card tag
-    const tag = cardElement.querySelector('.card-tag');
-    tag.innerText = 'IMPOSTOR!';
-    tag.style.background = 'rgba(255, 42, 95, 0.2)';
-    tag.style.color = 'var(--border-red)';
+    setCardTag(cardElement, 'IMPOSTOR!', 'rgba(255, 42, 95, 0.2)', 'var(--border-red)');
     cardElement.style.borderColor = 'var(--border-red)';
 
-    const overlay = document.getElementById('spaceOverlay');
-    overlay.classList.add('active');
+    requireElement('spaceOverlay').classList.add('active');
   }
 
   function closeEjectOverlay() {
-    const overlay = document.getElementById('spaceOverlay');
-    overlay.classList.remove('active');
+    requireElement('spaceOverlay').classList.remove('active');
   }
 </script>
 
