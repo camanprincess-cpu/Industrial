@@ -92,13 +92,21 @@
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
   }
 
-  .badge-cyan { background: rgba(0, 242, 255, 0.1); color: var(--border-cyan); border: 1px solid var(--border-cyan); }
-  .badge-green { background: rgba(0, 230, 118, 0.1); color: var(--border-green); border: 1px solid var(--border-green); }
-  .badge-purple { background: rgba(168, 85, 247, 0.1); color: var(--border-purple); border: 1px solid var(--border-purple); }
-  .badge-red { background: rgba(255, 42, 95, 0.1); color: var(--border-red); border: 1px solid var(--border-red); }
-  .badge-yellow { background: rgba(255, 215, 0, 0.1); color: var(--border-yellow); border: 1px solid var(--border-yellow); }
+  /* Accent palette: each class only declares its colour tokens, and every
+     accented component reads them through var(--accent*). */
+  .cyan,   .badge-cyan   { --accent: var(--border-cyan);   --accent-soft: rgba(0, 242, 255, 0.1);  --accent-dim: rgba(0, 242, 255, 0.3);  --accent-faint: rgba(0, 242, 255, 0.05); }
+  .green,  .badge-green  { --accent: var(--border-green);  --accent-soft: rgba(0, 230, 118, 0.1);  --accent-dim: rgba(0, 230, 118, 0.3);  --accent-faint: rgba(0, 230, 118, 0.05); }
+  .purple, .badge-purple { --accent: var(--border-purple); --accent-soft: rgba(168, 85, 247, 0.1); --accent-dim: rgba(168, 85, 247, 0.3); --accent-faint: rgba(168, 85, 247, 0.05); }
+  .red,    .badge-red    { --accent: var(--border-red);    --accent-soft: rgba(255, 42, 95, 0.1);  --accent-dim: rgba(255, 42, 95, 0.3);  --accent-faint: rgba(255, 42, 95, 0.05); }
+  .yellow, .badge-yellow { --accent: var(--border-yellow); --accent-soft: rgba(255, 215, 0, 0.1);  --accent-dim: rgba(255, 215, 0, 0.3);  --accent-faint: rgba(255, 215, 0, 0.05); }
+
+  .accent-text { color: var(--accent); }
+  .text-center { text-align: center; }
 
   h1 { font-size: 2.3rem; font-weight: 900; letter-spacing: 2px; line-height: 1.1; margin-top: 10px; }
   h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: 1px; color: #fff; }
@@ -307,31 +315,32 @@
 
   /* Structural Content Components */
   .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
-  .mission-card { background: var(--card-bg); border-left: 4px solid var(--border-cyan); padding: 16px; border-radius: 8px; }
-  .mission-card.purple { border-left-color: var(--border-purple); }
-  .mission-card.green { border-left-color: var(--border-green); }
-  .mission-card.yellow { border-left-color: var(--border-yellow); }
+  .mission-card { background: var(--card-bg); border-left: 4px solid var(--accent); padding: 16px; border-radius: 8px; }
+  .mission-card .badge { margin-bottom: 8px; }
 
   .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: center; }
-  
+  .two-column .badge { margin-bottom: 10px; }
+
   .img-placeholder {
     width: 100%; height: 230px; background: rgba(255, 255, 255, 0.02);
-    border: 1px dashed rgba(0, 242, 255, 0.3); border-radius: 12px;
+    border: 1px dashed var(--accent-dim); border-radius: 12px;
     display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;
     color: var(--text-dim);
   }
+  .img-placeholder i { font-size: 3.5rem; color: var(--accent); }
+  .img-placeholder span { margin-top: 10px; }
 
   .info-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  .info-box strong { color: var(--accent); }
+  .info-box p { font-size: 0.85rem; margin-top: 4px; }
 
   .three-card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
-  .feature-card { background: var(--card-bg); border: 1px solid rgba(168, 85, 247, 0.3); padding: 18px; border-radius: 10px; }
-  .feature-card i { font-size: 1.8rem; color: var(--border-purple); margin-bottom: 10px; }
+  .feature-card { background: var(--card-bg); border: 1px solid var(--accent-dim); padding: 18px; border-radius: 10px; }
+  .feature-card i { font-size: 1.8rem; color: var(--accent); margin-bottom: 10px; }
 
-  .buffs-debuffs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
-  .buff-box { background: rgba(0, 230, 118, 0.05); border: 1px solid var(--border-green); border-radius: 10px; padding: 15px; }
-  .debuff-box { background: rgba(255, 42, 95, 0.05); border: 1px solid var(--border-red); border-radius: 10px; padding: 15px; }
-  .buff-box h3 { color: var(--border-green); font-size: 1.05rem; margin-bottom: 10px; }
-  .debuff-box h3 { color: var(--border-red); font-size: 1.05rem; margin-bottom: 10px; }
+  .impact-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 15px; }
+  .impact-box { background: var(--accent-faint); border: 1px solid var(--accent); border-radius: 10px; padding: 15px; }
+  .impact-box h3 { color: var(--accent); font-size: 1.05rem; margin-bottom: 10px; }
 
   ul.styled-list { list-style: none; font-size: 0.85rem; color: var(--text-dim); }
   ul.styled-list li { margin-bottom: 8px; position: relative; padding-left: 18px; line-height: 1.4; }
@@ -387,7 +396,7 @@
       </div>
     </div>
 
-    <div style="text-align: center; margin-top: 12px;">
+    <div class="text-center" style="margin-top: 12px;">
       <span class="badge badge-red"><i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY MEETING: SPOT THE IMPOSTOR!</span>
     </div>
 
@@ -432,23 +441,23 @@
     </div>
 
     <div class="mission-grid">
-      <div class="mission-card">
-        <span class="badge badge-cyan" style="margin-bottom: 8px;">1ST IR (1760-1840)</span>
+      <div class="mission-card cyan">
+        <span class="badge badge-cyan">1ST IR (1760-1840)</span>
         <h3>Steam & Mechanization</h3>
         <p class="card-desc">Transition from manual agriculture to steam engine machinery.</p>
       </div>
       <div class="mission-card purple">
-        <span class="badge badge-purple" style="margin-bottom: 8px;">2ND IR (1870-1914)</span>
+        <span class="badge badge-purple">2ND IR (1870-1914)</span>
         <h3>Electricity & Mass Production</h3>
         <p class="card-desc">Assembly line production, grid power, and telecommunications.</p>
       </div>
       <div class="mission-card yellow">
-        <span class="badge badge-yellow" style="margin-bottom: 8px;">3RD IR (1950-2000)</span>
+        <span class="badge badge-yellow">3RD IR (1950-2000)</span>
         <h3>Digital Revolution</h3>
         <p class="card-desc">Semiconductors, mainframe computing, and global internet.</p>
       </div>
       <div class="mission-card green">
-        <span class="badge badge-green" style="margin-bottom: 8px;">4TH IR (PRESENT)</span>
+        <span class="badge badge-green">4TH IR (PRESENT)</span>
         <h3>Cyber-Physical Systems</h3>
         <p class="card-desc">Artificial intelligence, robotics, IoT, and gene technology.</p>
       </div>
@@ -457,23 +466,23 @@
 
   <!-- PAGE 3: 1ST INDUSTRIAL REVOLUTION -->
   <div class="slide" id="slide-3">
-    <div class="two-column">
+    <div class="two-column cyan">
       <div>
-        <span class="badge badge-cyan" style="margin-bottom: 10px;">MID 18TH - 19TH CENTURY</span>
+        <span class="badge badge-cyan">MID 18TH - 19TH CENTURY</span>
         <h2>1ST IR: STEAM & MECHANIZATION</h2>
         <br/>
         <div class="info-box">
-          <strong style="color: var(--border-cyan);">Key Inventions:</strong>
-          <p style="font-size: 0.85rem; margin-top: 4px;">James Watt's Steam Engine, Spinning Jenny, Power Loom, Steam Locomotive.</p>
+          <strong>Key Inventions:</strong>
+          <p>James Watt's Steam Engine, Spinning Jenny, Power Loom, Steam Locomotive.</p>
         </div>
         <div class="info-box">
-          <strong style="color: var(--border-cyan);">STS Impact:</strong>
-          <p style="font-size: 0.85rem; margin-top: 4px;">Shifted human labor from rural farming to urban factory centers, initiating modern industrial capitalism.</p>
+          <strong>STS Impact:</strong>
+          <p>Shifted human labor from rural farming to urban factory centers, initiating modern industrial capitalism.</p>
         </div>
       </div>
       <div class="img-placeholder">
-        <i class="fa-solid fa-gears" style="font-size: 3.5rem; color: var(--border-cyan);"></i>
-        <span style="margin-top: 10px;">Mechanized Steam Power</span>
+        <i class="fa-solid fa-gears"></i>
+        <span>Mechanized Steam Power</span>
       </div>
     </div>
   </div>
@@ -486,7 +495,7 @@
       <p class="subtitle">Standardized production and rapid global connectivity</p>
     </div>
 
-    <div class="three-card-row">
+    <div class="three-card-row purple">
       <div class="feature-card">
         <i class="fa-solid fa-bolt"></i>
         <h3>Electrical Grids</h3>
@@ -507,23 +516,23 @@
 
   <!-- PAGE 5: 3RD INDUSTRIAL REVOLUTION -->
   <div class="slide" id="slide-5">
-    <div class="two-column">
+    <div class="two-column yellow">
       <div>
-        <span class="badge badge-yellow" style="margin-bottom: 10px;">MID-TO-LATE 20TH CENTURY</span>
+        <span class="badge badge-yellow">MID-TO-LATE 20TH CENTURY</span>
         <h2>3RD IR: DIGITAL REVOLUTION</h2>
         <br/>
         <div class="info-box">
-          <strong style="color: var(--border-yellow);">Core Driver:</strong>
-          <p style="font-size: 0.85rem; margin-top: 4px;">Inventing silicon transistors, integrated microchips, and personal computers.</p>
+          <strong>Core Driver:</strong>
+          <p>Inventing silicon transistors, integrated microchips, and personal computers.</p>
         </div>
         <div class="info-box">
-          <strong style="color: var(--border-yellow);">Societal Shift:</strong>
-          <p style="font-size: 0.85rem; margin-top: 4px;">Transition from analog/mechanical hardware to digital information networks and the early World Wide Web.</p>
+          <strong>Societal Shift:</strong>
+          <p>Transition from analog/mechanical hardware to digital information networks and the early World Wide Web.</p>
         </div>
       </div>
       <div class="img-placeholder">
-        <i class="fa-solid fa-microchip" style="font-size: 3.5rem; color: var(--border-yellow);"></i>
-        <span style="margin-top: 10px;">Semiconductors & Digital Computing</span>
+        <i class="fa-solid fa-microchip"></i>
+        <span>Semiconductors & Digital Computing</span>
       </div>
     </div>
   </div>
@@ -536,19 +545,19 @@
       <p class="subtitle">Blurring boundaries between biological, physical, and digital spheres</p>
     </div>
 
-    <div class="three-card-row">
-      <div class="feature-card" style="border-color: rgba(0, 230, 118, 0.3);">
-        <i class="fa-solid fa-brain" style="color: var(--border-green);"></i>
+    <div class="three-card-row green">
+      <div class="feature-card">
+        <i class="fa-solid fa-brain"></i>
         <h3>Artificial Intelligence</h3>
         <p class="card-desc">Machine learning algorithms, LLMs, and autonomous decision systems.</p>
       </div>
-      <div class="feature-card" style="border-color: rgba(0, 230, 118, 0.3);">
-        <i class="fa-solid fa-wifi" style="color: var(--border-green);"></i>
+      <div class="feature-card">
+        <i class="fa-solid fa-wifi"></i>
         <h3>Internet of Things (IoT)</h3>
         <p class="card-desc">Smart grids, sensor-embedded cities, and interconnected devices.</p>
       </div>
-      <div class="feature-card" style="border-color: rgba(0, 230, 118, 0.3);">
-        <i class="fa-solid fa-dna" style="color: var(--border-green);"></i>
+      <div class="feature-card">
+        <i class="fa-solid fa-dna"></i>
         <h3>Biotechnology</h3>
         <p class="card-desc">Gene editing (CRISPR), synthetic biology, and advanced medicine.</p>
       </div>
@@ -573,25 +582,25 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong style="color:var(--border-cyan)">1st IR</strong></td>
+          <td><strong class="accent-text cyan">1st IR</strong></td>
           <td>Coal & Water Steam</td>
           <td>Steam Engine, Spinning Jenny</td>
           <td>Agrarian to Urban Factory Labor</td>
         </tr>
         <tr>
-          <td><strong style="color:var(--border-purple)">2nd IR</strong></td>
+          <td><strong class="accent-text purple">2nd IR</strong></td>
           <td>Electricity & Petroleum</td>
           <td>Assembly Line, Telegraph, Bulb</td>
           <td>Mass Production & Globalization</td>
         </tr>
         <tr>
-          <td><strong style="color:var(--border-yellow)">3rd IR</strong></td>
+          <td><strong class="accent-text yellow">3rd IR</strong></td>
           <td>Nuclear & Electronics</td>
           <td>Transistors, PC, Internet</td>
           <td>Information Age & Automation</td>
         </tr>
         <tr>
-          <td><strong style="color:var(--border-green)">4th IR</strong></td>
+          <td><strong class="accent-text green">4th IR</strong></td>
           <td>Renewables & Data</td>
           <td>AI, Robotics, CRISPR, IoT</td>
           <td>Cyber-Physical Integration</td>
@@ -607,8 +616,8 @@
       <h2>SOCIETAL BUFFS OF INDUSTRIALIZATION</h2>
     </div>
 
-    <div class="buffs-debuffs-grid" style="grid-template-columns: 1fr;">
-      <div class="buff-box">
+    <div class="impact-grid green">
+      <div class="impact-box">
         <h3><i class="fa-solid fa-arrow-trend-up"></i> POSITIVE PARADIGM SHIFTS</h3>
         <ul class="styled-list">
           <li><strong>Exponential Productivity:</strong> Massively scaled manufacturing capacity, making essential goods affordable.</li>
@@ -627,8 +636,8 @@
       <h2>SOCIETAL DEBUFFS & ETHICAL RISKS</h2>
     </div>
 
-    <div class="buffs-debuffs-grid" style="grid-template-columns: 1fr;">
-      <div class="debuff-box">
+    <div class="impact-grid red">
+      <div class="impact-box">
         <h3><i class="fa-solid fa-triangle-exclamation"></i> CRITICAL CHALLENGES</h3>
         <ul class="styled-list">
           <li><strong>Environmental Degradation:</strong> Anthropogenic global warming, deforestation, and industrial pollution.</li>
@@ -650,13 +659,13 @@
 
     <div class="mission-grid" style="margin-top: 20px;">
       <div class="mission-card purple">
-        <span class="badge badge-purple" style="margin-bottom: 8px;">CONCEPT A</span>
+        <span class="badge badge-purple">CONCEPT A</span>
         <h3>Technological Determinism</h3>
         <p class="card-desc">Belief that technology drives social structure, cultural values, and human history autonomously.</p>
       </div>
 
       <div class="mission-card green">
-        <span class="badge badge-green" style="margin-bottom: 8px;">CONCEPT B</span>
+        <span class="badge badge-green">CONCEPT B</span>
         <h3>Social Construction of Tech (SCOT)</h3>
         <p class="card-desc">Belief that human actions, politics, economic interests, and culture design and shape technology.</p>
       </div>
@@ -665,7 +674,7 @@
 
   <!-- PAGE 11: CONCLUSION & REPORTER SIGN-OFF -->
   <div class="slide" id="slide-11">
-    <div style="text-align: center; margin-top: 10px;">
+    <div class="text-center" style="margin-top: 10px;">
       <span class="badge badge-cyan">FINAL TAKEAWAY</span>
       <h1 style="margin-top: 15px;">CONCLUSION & SUMMARY</h1>
       <p class="subtitle" style="max-width: 750px; margin: 15px auto 0;">
@@ -674,7 +683,7 @@
       </p>
     </div>
 
-    <div class="info-box" style="text-align: center; max-width: 600px; margin: 25px auto 0; padding: 20px;">
+    <div class="info-box text-center" style="max-width: 600px; margin: 25px auto 0; padding: 20px;">
       <i class="fa-solid fa-circle-check" style="font-size: 2.5rem; color: var(--border-green); margin-bottom: 10px;"></i>
       <h3 style="color: var(--border-cyan);">PRESENTATION CONCLUDED</h3>
       <p style="font-size: 0.9rem; color: var(--text-dim); margin-top: 6px;">Thank you for listening! Questions & Discussions are welcome.</p>
@@ -712,18 +721,43 @@
   let currentSlide = 1;
   const totalSlides = 11;
 
-  function changeSlide(direction) {
-    document.getElementById(`slide-${currentSlide}`).classList.remove('active');
-    currentSlide += direction;
-    document.getElementById(`slide-${currentSlide}`).classList.add('active');
+  const el = (id) => document.getElementById(id);
 
-    document.getElementById('slideCounter').innerText = `PAGE ${currentSlide} / ${totalSlides}`;
-    document.getElementById('prevBtn').disabled = (currentSlide === 1);
-    document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+  function setSlideActive(index, active) {
+    el(`slide-${index}`).classList.toggle('active', active);
   }
 
-  // Web Audio Synthesizer for Among Us Sound Effects
+  function changeSlide(direction) {
+    setSlideActive(currentSlide, false);
+    currentSlide += direction;
+    setSlideActive(currentSlide, true);
+
+    el('slideCounter').innerText = `PAGE ${currentSlide} / ${totalSlides}`;
+    el('prevBtn').disabled = (currentSlide === 1);
+    el('nextBtn').disabled = (currentSlide === totalSlides);
+  }
+
+  // Web Audio Synthesizer for Among Us Sound Effects.
+  // Each preset lists frequency steps: `ramp` steps glide, the others jump.
+  const SOUND_PRESETS = {
+    wrong: {
+      wave: 'sawtooth',
+      volume: 0.3,
+      duration: 0.2,
+      steps: [{ at: 0, hz: 150 }, { at: 0.2, hz: 60, ramp: true }]
+    },
+    eject: {
+      wave: 'square',
+      volume: 0.4,
+      duration: 0.6,
+      steps: [{ at: 0, hz: 400 }, { at: 0.1, hz: 800 }, { at: 0.6, hz: 100, ramp: true }]
+    }
+  };
+
   function playSound(type) {
+    const preset = SOUND_PRESETS[type];
+    if (!preset) return;
+
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = ctx.createOscillator();
@@ -731,62 +765,62 @@
       osc.connect(gain);
       gain.connect(ctx.destination);
 
-      if (type === 'wrong') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(150, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.2);
-        gain.gain.setValueAtTime(0.3, ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.2);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.2);
-      } else if (type === 'eject') {
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(400, ctx.currentTime);
-        osc.frequency.setValueAtTime(800, ctx.currentTime + 0.1);
-        osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.6);
-        gain.gain.setValueAtTime(0.4, ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.6);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.6);
+      const start = ctx.currentTime;
+      const end = start + preset.duration;
+      osc.type = preset.wave;
+      for (const { at, hz, ramp } of preset.steps) {
+        if (ramp) osc.frequency.exponentialRampToValueAtTime(hz, start + at);
+        else osc.frequency.setValueAtTime(hz, start + at);
       }
+      gain.gain.setValueAtTime(preset.volume, start);
+      gain.gain.linearRampToValueAtTime(0.01, end);
+      osc.start();
+      osc.stop(end);
     } catch(e) { console.log('Audio playback restricted'); }
+  }
+
+  const CARD_ACCENTS = {
+    green: { color: 'var(--border-green)', soft: 'rgba(0, 230, 118, 0.2)' },
+    red: { color: 'var(--border-red)', soft: 'rgba(255, 42, 95, 0.2)' }
+  };
+
+  // Reveals a card's verdict by restyling its tag and border.
+  function revealCard(cardElement, { tagText, accent, borderColor = accent.color }) {
+    const tag = cardElement.querySelector('.card-tag');
+    tag.innerText = tagText;
+    tag.style.background = accent.soft;
+    tag.style.color = accent.color;
+    cardElement.style.borderColor = borderColor;
+  }
+
+  function setOverlayActive(active) {
+    el('spaceOverlay').classList.toggle('active', active);
   }
 
   function triggerWrongCard(cardElement, labelText) {
     playSound('wrong');
-    
-    // Dynamically update the tag text only when clicked!
-    const tag = cardElement.querySelector('.card-tag');
-    tag.innerText = labelText;
-    tag.style.background = 'rgba(0, 230, 118, 0.2)';
-    tag.style.color = 'var(--border-green)';
+    revealCard(cardElement, {
+      tagText: labelText,
+      accent: CARD_ACCENTS.green,
+      borderColor: CARD_ACCENTS.red.color
+    });
 
-    const container = document.getElementById('presentationContainer');
+    const container = el('presentationContainer');
     container.classList.add('shake');
-    cardElement.style.borderColor = '#ff2a5f';
     setTimeout(() => {
       container.classList.remove('shake');
-      cardElement.style.borderColor = 'var(--border-green)';
+      cardElement.style.borderColor = CARD_ACCENTS.green.color;
     }, 400);
   }
 
   function triggerEjectSequence(cardElement) {
     playSound('eject');
-    
-    // Reveal Impostor text on the card tag
-    const tag = cardElement.querySelector('.card-tag');
-    tag.innerText = 'IMPOSTOR!';
-    tag.style.background = 'rgba(255, 42, 95, 0.2)';
-    tag.style.color = 'var(--border-red)';
-    cardElement.style.borderColor = 'var(--border-red)';
-
-    const overlay = document.getElementById('spaceOverlay');
-    overlay.classList.add('active');
+    revealCard(cardElement, { tagText: 'IMPOSTOR!', accent: CARD_ACCENTS.red });
+    setOverlayActive(true);
   }
 
   function closeEjectOverlay() {
-    const overlay = document.getElementById('spaceOverlay');
-    overlay.classList.remove('active');
+    setOverlayActive(false);
   }
 </script>
 
