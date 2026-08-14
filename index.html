@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"/>
+<meta name="referrer" content="no-referrer"/>
 <title>STS: Industrial Revolution Presentation</title>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
   :root {
     --bg-color: #070a12;
@@ -713,8 +717,11 @@
   const totalSlides = 11;
 
   function changeSlide(direction) {
+    const target = Math.min(Math.max(currentSlide + direction, 1), totalSlides);
+    if (target === currentSlide) return;
+
     document.getElementById(`slide-${currentSlide}`).classList.remove('active');
-    currentSlide += direction;
+    currentSlide = target;
     document.getElementById(`slide-${currentSlide}`).classList.add('active');
 
     document.getElementById('slideCounter').innerText = `PAGE ${currentSlide} / ${totalSlides}`;
